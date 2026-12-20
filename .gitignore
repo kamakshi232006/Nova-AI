@@ -1,0 +1,21 @@
+**/node_modules/
+*.tsbuildinfo
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Generated frontend files
+**/.next/
+**/dist/
+**/build/
+
+# Generated backend data
+**/faiss_index/
+**/stored_documents/
+**/stored_conversations/
+**/temp_uploads/

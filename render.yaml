@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: novaai-backend
+    runtime: python
+    plan: free
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ALLOWED_ORIGINS
+        value: https://nexusai-sage-beta.vercel.app,http://localhost:3000,http://127.0.0.1:3000
+      - key: DOCUMENTS_DIR
+        value: stored_documents
+      - key: CONVERSATIONS_DIR
+        value: stored_conversations
+      - key: VECTOR_STORE_DIR
+        value: faiss_index
+      - key: UPLOAD_DIR
+        value: temp_uploads
