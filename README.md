@@ -2,7 +2,7 @@
 <div align="center">
 
 # ✨ Nova AI
-
+    
 ### Your personal document knowledge workspace
 
 **Upload your documents. Ask natural-language questions. Get answers grounded in your files, with source citations.**
@@ -17,7 +17,7 @@
 
 <br />
 
-<img src="frontend/public/readme-hero-banner.jpg" alt="Nova AI document knowledge workspace" width="100%" />
+<img src="frontend/public/" alt="Nova AI document knowledge workspace" width="100%" />
 
 <br />
 
@@ -151,26 +151,10 @@ Nova AI follows a document-ingestion pipeline and a question-answering pipeline.
 7. The response is streamed to the frontend, with source metadata supplied for citation display.
 
 ### RAG pipeline
+Nova AI uses FAISS as its local vector index for document retrieval. Document chunks and user questions are embedded with Google Gemini so the backend can find the most relevant passages before generating an answer.
 
-```mermaid
-flowchart TD
-    A[Upload PDF / TXT / DOCX] --> B[FastAPI upload endpoint]
-    B --> C[Validate file and extract text]
-    C --> D[Split text into overlapping chunks]
-    D --> E[Gemini embedding model]
-    E --> F[(FAISS local index)]
-    E -. Optional provider .-> G[(Pinecone index)]
+<img width="1072" height="2248" alt="mermaid-diagram" src="https://github.com/user-attachments/assets/2bd94ab0-a592-4afb-9e2c-915a6de2d6ae" />
 
-    H[User asks a question] --> I[FastAPI RAG endpoint]
-    I --> J[Embed question with Gemini]
-    J --> K[Vector similarity search]
-    F --> K
-    G -. Optional provider .-> K
-    K --> L[Filter and build context]
-    L --> M[Gemini answer generation]
-    M --> N[Stream answer + source metadata]
-    N --> O[Next.js chat interface]
-```
 
 ### Key implementation choices
 
@@ -264,15 +248,6 @@ When the server starts successfully, keep this terminal open. The backend is now
 - OpenAPI schema: `http://127.0.0.1:8000/openapi.json`
 
 The local backend should return a healthy status from the health-check endpoint.
-
-> **PowerShell activation issue:** If PowerShell blocks the virtual-environment activation script, run the following in that terminal and activate the environment again:
->
-> ```powershell
-> Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
-> .\.venv\Scripts\Activate.ps1
-> ```
->
-> This changes the policy only for the current PowerShell process.
 
 ### 5. Configure the frontend
 
