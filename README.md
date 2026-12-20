@@ -17,7 +17,13 @@
 
 <br />
 
-<img src="frontend/public/" alt="Nova AI document knowledge workspace" width="100%" />
+<img src="frontend/public/
+
+https://github.com/user-attachments/assets/4333f6e2-f50b-41d3-a831-5d4f5ca2368a
+
+
+
+" alt="Nova AI document knowledge workspace" width="100%" />
 
 <br />
 
